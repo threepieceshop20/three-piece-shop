@@ -3,108 +3,263 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>আমাদের পোশাকের দোকান</title>
+<title>থ্রি-পিস কালেকশন | আমাদের পোশাকের দোকান</title>
 <style>
 :root{--ink:#202124;--muted:#6b7280;--accent:#8b3d5c;--soft:#fbf5f7;--line:#eadde2}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:var(--ink);background:#fff}
-header{background:var(--soft);padding:26px 16px;text-align:center;border-bottom:1px solid var(--line)}
-h1{margin:0 0 8px;font-size:26px}header p{margin:0;color:var(--muted)}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:var(--ink);background:#fff;line-height:1.5}
+header{background:var(--soft);padding:28px 16px;text-align:center;border-bottom:1px solid var(--line)}
+h1{margin:0 0 8px;font-size:26px}
+header p{margin:0;color:var(--muted)}
 main{max-width:1050px;margin:24px auto;padding:0 14px}
 .toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
-button,.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--accent);color:white;font-size:15px;cursor:pointer}
-button.secondary{background:#f2e9ed;color:#542438}button.danger{background:#a32929}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
-.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:white}
-.card img{width:100%;height:250px;object-fit:cover;background:#f5f5f5;display:block}
-.cardbody{padding:13px}.card h3{margin:0 0 7px;font-size:18px}.price{font-weight:700;color:var(--accent);font-size:19px}.desc{color:var(--muted);font-size:14px;white-space:pre-wrap}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}
-.empty,.notice{padding:22px;text-align:center;background:var(--soft);border-radius:12px;color:var(--muted)}
-.panel{margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:#fff}
-label{display:block;font-size:14px;margin:12px 0 5px}input,textarea{width:100%;padding:11px;border:1px solid #d8cbd0;border-radius:9px;font:inherit}textarea{min-height:75px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hidden{display:none!important}.small{font-size:13px;color:var(--muted)}
-footer{text-align:center;padding:30px 12px;color:var(--muted);font-size:13px}
-@media(max-width:520px){.row{grid-template-columns:1fr}.card img{height:220px}}
+button,.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--accent);color:#fff;font-size:15px;cursor:pointer;transition:opacity .15s}
+button:hover{opacity:.92}
+button.secondary{background:#f2e9ed;color:#542438}
+button.danger{background:#a32929}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.card img{width:100%;height:260px;object-fit:cover;background:#f5f5f5;display:block}
+.cardbody{padding:14px;display:flex;flex-direction:column;flex:1}
+.card h3{margin:0 0 7px;font-size:18px}
+.price{font-weight:700;color:var(--accent);font-size:19px;margin-bottom:6px}
+.desc{color:var(--muted);font-size:14px;white-space:pre-wrap;margin:4px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:12px}
+.actions button{flex:1;min-width:110px}
+.empty,.notice{padding:22px;text-align:center;background:var(--soft);border-radius:12px;color:var(--muted);grid-column:1/-1}
+.panel{margin:20px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:#fff}
+label{display:block;font-size:14px;margin:12px 0 5px}
+input,textarea{width:100%;padding:11px;border:1px solid #d8cbd0;border-radius:9px;font:inherit}
+textarea{min-height:75px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hidden{display:none!important}
+.small{font-size:13px;color:var(--muted)}
+footer{text-align:center;padding:30px 12px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:36px}
+@media(max-width:520px){.row{grid-template-columns:1fr}.card img{height:225px}}
 </style>
 </head>
 <body>
-<header><h1 id="shopTitle">আমাদের পোশাকের দোকান</h1><p>পছন্দের পোশাক বেছে নিন, WhatsApp-এ অর্ডার করুন</p></header>
+<header>
+  <h1 id="shopTitle">আমাদের থ্রি-পিস কালেকশন</h1>
+  <p>পছন্দের থ্রি-পিস বেছে নিন, সহজেই WhatsApp-এ অর্ডার করুন</p>
+</header>
+
 <main>
- <div class="toolbar"><div><strong>আমাদের কালেকশন</strong><div class="small" id="status">পণ্য লোড হচ্ছে…</div></div><button class="secondary" id="adminToggle">অ্যাডমিন</button></div>
- <section id="products" class="grid"></section>
- <section id="adminPanel" class="panel hidden">
-  <h2 style="margin-top:0">অ্যাডমিন প্যানেল</h2>
-  <div id="loginBox">
-   <p class="small">দোকানের পণ্য যোগ বা পরিবর্তন করতে অ্যাডমিন অ্যাকাউন্ট দিয়ে প্রবেশ করুন।</p>
-   <label>ইমেইল</label><input id="email" type="email" autocomplete="username" placeholder="আপনার অ্যাডমিন ইমেইল">
-   <label>পাসওয়ার্ড</label><input id="password" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড">
-   <div class="actions"><button id="loginBtn">লগইন</button></div>
+  <div class="toolbar">
+    <div>
+      <strong>নতুন কালেকশন</strong>
+      <div class="small" id="status">পণ্য লোড হচ্ছে…</div>
+    </div>
+    <button class="secondary" id="adminToggle" type="button">অ্যাডমিন</button>
   </div>
-  <div id="editorBox" class="hidden">
-   <div class="toolbar"><strong>নতুন পণ্য / পণ্য পরিবর্তন</strong><button class="secondary" id="logoutBtn">লগআউট</button></div>
-   <form id="productForm">
-    <input id="productId" type="hidden">
-    <label>পোশাকের নাম</label><input id="name" required placeholder="যেমন: পাকিস্তানি এমব্রয়ডারি থ্রি-পিস">
-    <div class="row"><div><label>দাম (টাকা)</label><input id="price" type="number" min="0" step="1" required></div><div><label>সাইজ</label><input id="size" placeholder="যেমন: ৩৬–৪৪ / ফ্রি সাইজ"></div></div>
-    <label>ছবি নির্বাচন করুন</label><input id="photo" type="file" accept="image/*">
-    <label>বিবরণ</label><textarea id="description" placeholder="কাপড়, কাজ, রং বা অন্য তথ্য"></textarea>
-    <p class="small" id="photoHint">নতুন ছবি না দিলে আগের ছবিটি থাকবে।</p>
-    <div class="actions"><button type="submit">পণ্য সংরক্ষণ</button><button type="button" class="secondary" id="resetBtn">নতুন পণ্য</button></div>
-   </form>
-   <p class="small">পণ্য তালিকায় প্রতিটি পণ্যের নিচে পরিবর্তন ও মুছে ফেলার অপশন থাকবে।</p>
-  </div>
-  <p id="adminMessage" class="small"></p>
- </section>
+
+  <section id="products" class="grid"></section>
+
+  <section id="adminPanel" class="panel hidden">
+    <h2 style="margin-top:0">অ্যাডমিন প্যানেল</h2>
+    <div id="loginBox">
+      <p class="small">দোকানের পণ্য যোগ বা পরিবর্তন করতে অ্যাডমিন অ্যাকাউন্ট দিয়ে প্রবেশ করুন।</p>
+      <label for="email">ইমেইল</label>
+      <input id="email" type="email" autocomplete="username" placeholder="আপনার অ্যাডমিন ইমেইল">
+      <label for="password">পাসওয়ার্ড</label>
+      <input id="password" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড">
+      <div class="actions"><button id="loginBtn" type="button">লগইন</button></div>
+    </div>
+
+    <div id="editorBox" class="hidden">
+      <div class="toolbar">
+        <strong>নতুন থ্রি-পিস যোগ / পরিবর্তন</strong>
+        <button class="secondary" id="logoutBtn" type="button">লগআউট</button>
+      </div>
+      <form id="productForm">
+        <input id="productId" type="hidden">
+        <label for="name">পোশাকের নাম</label>
+        <input id="name" required placeholder="যেমন: পাকিস্তানি লন এমব্রয়ডারি থ্রি-পিস">
+        <div class="row">
+          <div>
+            <label for="price">দাম (টাকা)</label>
+            <input id="price" type="number" min="1" step="1" required placeholder="যেমন: ১৮৫০">
+          </div>
+          <div>
+            <label for="size">সাইজ</label>
+            <input id="size" placeholder="যেমন: ৩৬–৪৪ / ফ্রি সাইজ">
+          </div>
+        </div>
+        <label for="photo">ছবি নির্বাচন করুন</label>
+        <input id="photo" type="file" accept="image/*">
+        <label for="description">বিবরণ</label>
+        <textarea id="description" placeholder="কাপড়ের ধরন, ওড়না ও সালোয়ারের বিবরণ বা রঙ"></textarea>
+        <p class="small" id="photoHint">নতুন ছবি না দিলে আগের ছবিটি থাকবে।</p>
+        <div class="actions">
+          <button type="submit">পণ্য সংরক্ষণ</button>
+          <button type="button" class="secondary" id="resetBtn">নতুন পণ্য</button>
+        </div>
+      </form>
+      <p class="small">পণ্য তালিকায় প্রতিটি পণ্যের নিচে পরিবর্তন ও মুছে ফেলার অপশন থাকবে।</p>
+    </div>
+    <p id="adminMessage" class="small"></p>
+  </section>
 </main>
+
 <footer>অর্ডার ও বিস্তারিত জানতে WhatsApp-এ যোগাযোগ করুন</footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://dipxsgaxinlkourcmfxe.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_dgp2xVm-3kHxm5AJplUdLA_fkTyadSH";
 const WHATSAPP_NUMBER = "8801864246326";
 const BUCKET = "product-images";
+
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 let currentUser = null;
 let productsCache = [];
 
 const $ = id => document.getElementById(id);
-function say(msg){$("adminMessage").textContent=msg}
-function money(n){return new Intl.NumberFormat("bn-BD").format(Number(n)||0)+" টাকা"}
-function waLink(p){const msg=`আমি এই পোশাকটি অর্ডার করতে চাই:\n${p.name}\nদাম: ${money(p.price)}\n${p.size||""}`;return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`}
-function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-async function loadProducts(){
- $("status").textContent="পণ্য লোড হচ্ছে…";
- const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});
- if(error){$("status").textContent="পণ্য লোড করা যায়নি: "+error.message;$("products").innerHTML='<div class="notice">ডেটাবেসের অনুমতি সেটআপ বাকি থাকতে পারে।</div>';return}
- productsCache=data||[];$("status").textContent=productsCache.length+"টি পণ্য";
- renderProducts();
+const say = msg => { $("adminMessage").textContent = msg; };
+const money = n => new Intl.NumberFormat("bn-BD").format(Number(n) || 0) + " টাকা";
+const escapeHtml = s => String(s ?? "").replace(/[&<>"']/g, c => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+}[c]));
+
+function waLink(p) {
+  const lines = [
+    "আমি এই পোশাকটি অর্ডার করতে চাই:",
+    `নাম: ${p.name}`,
+    `দাম: ${money(p.price)}`
+  ];
+  if (p.size) lines.push(`সাইজ: ${p.size}`);
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
 }
-function renderProducts(){
- const host=$("products");
- if(!productsCache.length){host.innerHTML='<div class="empty">এখনো কোনো পণ্য যোগ করা হয়নি।</div>';return}
- host.innerHTML=productsCache.map(p=>`<article class="card">
- ${p.image_url?`<img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}">`:`<div class="empty">ছবি নেই</div>`}
- <div class="cardbody"><h3>${escapeHtml(p.name)}</h3><div class="price">${money(p.price)}</div>
- ${p.size?`<p class="desc">সাইজ: ${escapeHtml(p.size)}</p>`:""}${p.description?`<p class="desc">${escapeHtml(p.description)}</p>`:""}
- <div class="actions"><button onclick="window.open('${waLink(p)}','_blank')">WhatsApp-এ অর্ডার</button>
- ${currentUser?`<button class="secondary" onclick="editProduct(${p.id})">পরিবর্তন</button><button class="danger" onclick="deleteProduct(${p.id})">মুছুন</button>`:""}
- </div></div></article>`).join("");
+
+async function loadProducts() {
+  $("status").textContent = "পণ্য লোড হচ্ছে…";
+  const { data, error } = await db.from("products").select("*").order("created_at", { ascending: false });
+  if (error) {
+    $("status").textContent = "পণ্য লোড করা যায়নি";
+    $("products").innerHTML = `<div class="notice">ডেটাবেস থেকে পণ্য আনা যাচ্ছে না (${escapeHtml(error.message)})। Supabase-এ products টেবিল ও অনুমতি যাচাই করুন।</div>`;
+    return;
+  }
+  productsCache = data || [];
+  $("status").textContent = `${new Intl.NumberFormat("bn-BD").format(productsCache.length)}টি পণ্য`;
+  renderProducts();
 }
-window.editProduct=id=>{const p=productsCache.find(x=>String(x.id)===String(id));if(!p)return;$("productId").value=p.id;$("name").value=p.name||"";$("price").value=p.price||"";$("size").value=p.size||"";$("description").value=p.description||"";$("photo").value="";$("photoHint").textContent="আগের ছবি থাকবে; নতুন ছবি দিলে সেটি বদলে যাবে।";window.scrollTo({top:$("adminPanel").offsetTop,behavior:"smooth"})};
-window.deleteProduct=async id=>{if(!confirm("এই পণ্যটি মুছে ফেলবেন?"))return;const {error}=await db.from("products").delete().eq("id",id);say(error?error.message:"পণ্য মুছে ফেলা হয়েছে।");await loadProducts()};
-$("adminToggle").onclick=()=>{$("adminPanel").classList.toggle("hidden");$("adminPanel").scrollIntoView({behavior:"smooth",block:"start"})};
-$("loginBtn").onclick=async()=>{say("লগইন হচ্ছে…");const {data,error}=await db.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error){say("লগইন হয়নি: "+error.message);return}currentUser=data.user;$("loginBox").classList.add("hidden");$("editorBox").classList.remove("hidden");renderProducts();say("অ্যাডমিন হিসেবে প্রবেশ করেছেন।")};
-$("logoutBtn").onclick=async()=>{await db.auth.signOut();currentUser=null;$("loginBox").classList.remove("hidden");$("editorBox").classList.add("hidden");renderProducts();say("লগআউট হয়েছে।")};
-$("resetBtn").onclick=()=>{$("productForm").reset();$("productId").value="";$("photoHint").textContent="নতুন ছবি নির্বাচন করুন।"};
-$("productForm").onsubmit=async e=>{
- e.preventDefault();if(!currentUser){say("আগে অ্যাডমিন হিসেবে লগইন করুন।");return}
- say("সংরক্ষণ হচ্ছে…");let imageUrl=null;const file=$("photo").files[0];const old=productsCache.find(p=>String(p.id)===$("productId").value);
- if(file){const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");const path=`${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;const {error:upErr}=await db.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type});if(upErr){say("ছবি আপলোড হয়নি: "+upErr.message);return}imageUrl=db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl}
- const payload={name:$("name").value.trim(),price:Number($("price").value),size:$("size").value.trim()||null,description:$("description").value.trim()||null};
- if(imageUrl)payload.image_url=imageUrl;else if(!old)payload.image_url=null;
- let result;if(old)result=await db.from("products").update(payload).eq("id",old.id);else result=await db.from("products").insert(payload);
- if(result.error){say("পণ্য সংরক্ষণ হয়নি: "+result.error.message);return}
- $("productForm").reset();$("productId").value="";say("পণ্য সফলভাবে সংরক্ষণ হয়েছে।");await loadProducts();
+
+function renderProducts() {
+  const host = $("products");
+  if (!productsCache.length) {
+    host.innerHTML = '<div class="empty">এখনো কোনো পণ্য যোগ করা হয়নি।</div>';
+    return;
+  }
+
+  host.innerHTML = productsCache.map(p => `
+    <article class="card">
+      ${p.image_url
+        ? `<img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy">`
+        : `<div class="empty" style="border-radius:0;height:260px;display:flex;align-items:center;justify-content:center">ছবি নেই</div>`}
+      <div class="cardbody">
+        <h3>${escapeHtml(p.name)}</h3>
+        <div class="price">${money(p.price)}</div>
+        ${p.size ? `<p class="desc">সাইজ: ${escapeHtml(p.size)}</p>` : ""}
+        ${p.description ? `<p class="desc">${escapeHtml(p.description)}</p>` : ""}
+        <div class="actions">
+          <button type="button" class="order-btn" data-id="${escapeHtml(p.id)}">WhatsApp-এ অর্ডার</button>
+          ${currentUser
+            ? `<button type="button" class="secondary edit-btn" data-id="${escapeHtml(p.id)}">পরিবর্তন</button>
+               <button type="button" class="danger del-btn" data-id="${escapeHtml(p.id)}">মুছুন</button>`
+            : ""}
+        </div>
+      </div>
+    </article>
+  `).join("");
+
+  host.querySelectorAll(".order-btn").forEach(btn => {
+    btn.onclick = () => {
+      const p = productsCache.find(x => String(x.id) === btn.dataset.id);
+      if (p) window.open(waLink(p), "_blank", "noopener,noreferrer");
+    };
+  });
+
+  host.querySelectorAll(".edit-btn").forEach(btn => {
+    btn.onclick = () => startEdit(btn.dataset.id);
+  });
+
+  host.querySelectorAll(".del-btn").forEach(btn => {
+    btn.onclick = () => removeProduct(btn.dataset.id);
+  });
+}
+
+function startEdit(id) {
+  const p = productsCache.find(x => String(x.id) === String(id));
+  if (!p) return;
+  $("adminPanel").classList.remove("hidden");
+  $("productId").value = p.id;
+  $("name").value = p.name || "";
+  $("price").value = p.price ?? "";
+  $("size").value = p.size || "";
+  $("description").value = p.description || "";
+  $("photo").value = "";
+  $("photoHint").textContent = "আগের ছবি থাকবে; নতুন ছবি দিলে সেটি বদলে যাবে।";
+  $("adminPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+async function removeProduct(id) {
+  if (!confirm("এই পণ্যটি মুছে ফেলবেন?")) return;
+  const { error } = await db.from("products").delete().eq("id", id);
+  say(error ? "মুছা যায়নি: " + error.message : "পণ্য মুছে ফেলা হয়েছে।");
+  await loadProducts();
+}
+
+$("adminToggle").onclick = () => {
+  $("adminPanel").classList.toggle("hidden");
+  if (!$("adminPanel").classList.contains("hidden")) {
+    $("adminPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 };
-db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;if(currentUser){$("loginBox").classList.add("hidden");$("editorBox").classList.remove("hidden")}else{$("loginBox").classList.remove("hidden");$("editorBox").classList.add("hidden")}renderProducts()});
-loadProducts();
-</script>
-</body></html>
+
+$("loginBtn").onclick = async () => {
+  say("লগইন হচ্ছে…");
+  const { data, error } = await db.auth.signInWithPassword({
+    email: $("email").value.trim(),
+    password: $("password").value
+  });
+  if (error) {
+    say("লগইন হয়নি: " + error.message);
+    return;
+  }
+  currentUser = data.user;
+  say("অ্যাডমিন হিসেবে প্রবেশ করেছেন।");
+};
+
+$("logoutBtn").onclick = async () => {
+  await db.auth.signOut();
+  currentUser = null;
+  say("লগআউট হয়েছে।");
+};
+
+$("resetBtn").onclick = () => {
+  $("productForm").reset();
+  $("productId").value = "";
+  $("photoHint").textContent = "নতুন ছবি নির্বাচন করুন।";
+};
+
+$("productForm").onsubmit = async e => {
+  e.preventDefault();
+  if (!currentUser) {
+    say("আগে অ্যাডমিন হিসেবে লগইন করুন।");
+    return;
+  }
+  say("সংরক্ষণ হচ্ছে…");
+
+  let imageUrl = null;
+  const file = $("photo").files[0];
+  const old = productsCache.find(p => String(p.id) === $("productId").value);
+
+  if (file) {
+    const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+    const path = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+    const { error: upErr } = await db.storage.from(BUCKET).upload(path, file, {
+      upsert: false,
+      contentType: file.type || "image/jpeg"
+    });
+    if (upErr) {
+      say("ছবি আপলোড হয়নি: " + upErr
