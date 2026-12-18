@@ -1,32 +1,32 @@
 <!doctype html>
-<html lang="bn">
+<html lang="bn" translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>থ্রি-পিস কালেকশন | আমাদের পোশাকের দোকান</title>
+<title>আমাদের থ্রি-পিস কালেকশন</title>
 <style>
 :root{--ink:#202124;--muted:#6b7280;--accent:#8b3d5c;--soft:#fbf5f7;--line:#eadde2}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:var(--ink);background:#fff;line-height:1.5}
-header{background:var(--soft);padding:28px 16px;text-align:center;border-bottom:1px solid var(--line)}
+header{background:var(--soft);padding:26px 16px;text-align:center;border-bottom:1px solid var(--line)}
 h1{margin:0 0 8px;font-size:26px}
 header p{margin:0;color:var(--muted)}
-main{max-width:1050px;margin:24px auto;padding:0 14px}
-.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
-button,.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--accent);color:#fff;font-size:15px;cursor:pointer;transition:opacity .15s}
-button:hover{opacity:.92}
+main{max-width:1050px;margin:22px auto;padding:0 14px}
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+button{border:0;border-radius:10px;padding:11px 15px;background:var(--accent);color:#fff;font-size:15px;cursor:pointer}
 button.secondary{background:#f2e9ed;color:#542438}
 button.danger{background:#a32929}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
 .card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
-.card img{width:100%;height:260px;object-fit:cover;background:#f5f5f5;display:block}
+.card img{width:100%;height:250px;object-fit:cover;background:#f5f5f5;display:block}
 .cardbody{padding:14px;display:flex;flex-direction:column;flex:1}
-.card h3{margin:0 0 7px;font-size:18px}
+.card h3{margin:0 0 6px;font-size:18px}
 .price{font-weight:700;color:var(--accent);font-size:19px;margin-bottom:6px}
 .desc{color:var(--muted);font-size:14px;white-space:pre-wrap;margin:4px 0}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:12px}
-.actions button{flex:1;min-width:110px}
-.empty,.notice{padding:22px;text-align:center;background:var(--soft);border-radius:12px;color:var(--muted);grid-column:1/-1}
+.actions button{flex:1;min-width:105px}
+.empty,.notice{padding:20px;text-align:center;background:var(--soft);border-radius:12px;color:var(--muted);grid-column:1/-1}
 .panel{margin:20px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:#fff}
 label{display:block;font-size:14px;margin:12px 0 5px}
 input,textarea{width:100%;padding:11px;border:1px solid #d8cbd0;border-radius:9px;font:inherit}
@@ -34,13 +34,14 @@ textarea{min-height:75px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .hidden{display:none!important}
 .small{font-size:13px;color:var(--muted)}
-footer{text-align:center;padding:30px 12px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:36px}
-@media(max-width:520px){.row{grid-template-columns:1fr}.card img{height:225px}}
+.msg{margin-top:10px;padding:10px 12px;border-radius:9px;background:var(--soft);color:#4a1d30;font-size:14px}
+footer{text-align:center;padding:28px 12px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:34px}
+@media(max-width:520px){.row{grid-template-columns:1fr}.card img{height:220px}}
 </style>
 </head>
 <body>
 <header>
-  <h1 id="shopTitle">আমাদের থ্রি-পিস কালেকশন</h1>
+  <h1>আমাদের থ্রি-পিস কালেকশন</h1>
   <p>পছন্দের থ্রি-পিস বেছে নিন, সহজেই WhatsApp-এ অর্ডার করুন</p>
 </header>
 
@@ -57,13 +58,17 @@ footer{text-align:center;padding:30px 12px;color:var(--muted);font-size:13px;bor
 
   <section id="adminPanel" class="panel hidden">
     <h2 style="margin-top:0">অ্যাডমিন প্যানেল</h2>
+
     <div id="loginBox">
-      <p class="small">দোকানের পণ্য যোগ বা পরিবর্তন করতে অ্যাডমিন অ্যাকাউন্ট দিয়ে প্রবেশ করুন।</p>
+      <p class="small">Supabase অ্যাকাউন্ট দিয়ে লগইন করুন, অথবা দ্রুত পরীক্ষা করতে নিচের "এই ফোনেই অ্যাডমিন খুলুন" চাপুন।</p>
       <label for="email">ইমেইল</label>
-      <input id="email" type="email" autocomplete="username" placeholder="আপনার অ্যাডমিন ইমেইল">
+      <input id="email" type="email" placeholder="আপনার অ্যাডমিন ইমেইল">
       <label for="password">পাসওয়ার্ড</label>
-      <input id="password" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড">
-      <div class="actions"><button id="loginBtn" type="button">লগইন</button></div>
+      <input id="password" type="password" placeholder="পাসওয়ার্ড">
+      <div class="actions">
+        <button id="loginBtn" type="button">লগইন</button>
+        <button id="localAdminBtn" class="secondary" type="button">এই ফোনেই অ্যাডমিন খুলুন</button>
+      </div>
     </div>
 
     <div id="editorBox" class="hidden">
@@ -74,7 +79,7 @@ footer{text-align:center;padding:30px 12px;color:var(--muted);font-size:13px;bor
       <form id="productForm">
         <input id="productId" type="hidden">
         <label for="name">পোশাকের নাম</label>
-        <input id="name" required placeholder="যেমন: পাকিস্তানি লন এমব্রয়ডারি থ্রি-পিস">
+        <input id="name" required placeholder="যেমন: পাকিস্তানি লন থ্রি-পিস">
         <div class="row">
           <div>
             <label for="price">দাম (টাকা)</label>
@@ -88,16 +93,15 @@ footer{text-align:center;padding:30px 12px;color:var(--muted);font-size:13px;bor
         <label for="photo">ছবি নির্বাচন করুন</label>
         <input id="photo" type="file" accept="image/*">
         <label for="description">বিবরণ</label>
-        <textarea id="description" placeholder="কাপড়ের ধরন, ওড়না ও সালোয়ারের বিবরণ বা রঙ"></textarea>
-        <p class="small" id="photoHint">নতুন ছবি না দিলে আগের ছবিটি থাকবে।</p>
+        <textarea id="description" placeholder="কাপড়ের ধরন, ওড়না ও সালোয়ারের বিবরণ"></textarea>
         <div class="actions">
           <button type="submit">পণ্য সংরক্ষণ</button>
-          <button type="button" class="secondary" id="resetBtn">নতুন পণ্য</button>
+          <button type="button" class="secondary" id="resetBtn">ফর্ম খালি করুন</button>
         </div>
       </form>
-      <p class="small">পণ্য তালিকায় প্রতিটি পণ্যের নিচে পরিবর্তন ও মুছে ফেলার অপশন থাকবে।</p>
     </div>
-    <p id="adminMessage" class="small"></p>
+
+    <div id="adminMessage" class="msg hidden"></div>
   </section>
 </main>
 
@@ -106,20 +110,49 @@ footer{text-align:center;padding:30px 12px;color:var(--muted);font-size:13px;bor
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://dipxsgaxinlkourcmfxe.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_dgp2xVm-3kHxm5AJplUdLA_fkTyadSH";
+const SUPABASE_KEY = "sb_publishable_dgp2xVm-3kHxm5AJplUdLA_fkTyadSH";
 const WHATSAPP_NUMBER = "8801864246326";
 const BUCKET = "product-images";
-
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-let currentUser = null;
-let productsCache = [];
+const LOCAL_KEY = "threepiece_local_products_v1";
 
 const $ = id => document.getElementById(id);
-const say = msg => { $("adminMessage").textContent = msg; };
 const money = n => new Intl.NumberFormat("bn-BD").format(Number(n) || 0) + " টাকা";
-const escapeHtml = s => String(s ?? "").replace(/[&<>"']/g, c => ({
-  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
+
+let currentUser = null;
+let localMode = false;
+let productsCache = [];
+let db = null;
+
+function say(text) {
+  const el = $("adminMessage");
+  el.textContent = text;
+  el.classList.toggle("hidden", !text);
+}
+
+function showEditor(loggedIn) {
+  $("loginBox").classList.toggle("hidden", loggedIn);
+  $("editorBox").classList.toggle("hidden", !loggedIn);
+}
+
+$("adminToggle").addEventListener("click", () => {
+  $("adminPanel").classList.toggle("hidden");
+  if (!$("adminPanel").classList.contains("hidden")) {
+    showEditor(Boolean(currentUser || localMode));
+    $("adminPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+});
+
+function readLocalProducts() {
+  try { return JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]"); }
+  catch { return []; }
+}
+
+function saveLocalProducts(list) {
+  localStorage.setItem(LOCAL_KEY, JSON.stringify(list));
+}
 
 function waLink(p) {
   const lines = [
@@ -131,135 +164,244 @@ function waLink(p) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
 }
 
-async function loadProducts() {
-  $("status").textContent = "পণ্য লোড হচ্ছে…";
-  const { data, error } = await db.from("products").select("*").order("created_at", { ascending: false });
-  if (error) {
-    $("status").textContent = "পণ্য লোড করা যায়নি";
-    $("products").innerHTML = `<div class="notice">ডেটাবেস থেকে পণ্য আনা যাচ্ছে না (${escapeHtml(error.message)})। Supabase-এ products টেবিল ও অনুমতি যাচাই করুন।</div>`;
-    return;
-  }
-  productsCache = data || [];
-  $("status").textContent = `${new Intl.NumberFormat("bn-BD").format(productsCache.length)}টি পণ্য`;
-  renderProducts();
-}
-
 function renderProducts() {
   const host = $("products");
+  const canEdit = Boolean(currentUser || localMode);
+
   if (!productsCache.length) {
-    host.innerHTML = '<div class="empty">এখনো কোনো পণ্য যোগ করা হয়নি।</div>';
+    host.innerHTML = '<div class="empty">এখনো কোনো পণ্য যোগ করা হয়নি। অ্যাডমিন প্যানেল থেকে পণ্য যোগ করুন।</div>';
     return;
   }
 
   host.innerHTML = productsCache.map(p => `
     <article class="card">
       ${p.image_url
-        ? `<img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy">`
-        : `<div class="empty" style="border-radius:0;height:260px;display:flex;align-items:center;justify-content:center">ছবি নেই</div>`}
+        ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">`
+        : `<div class="empty" style="border-radius:0;height:250px;display:flex;align-items:center;justify-content:center">ছবি নেই</div>`}
       <div class="cardbody">
-        <h3>${escapeHtml(p.name)}</h3>
+        <h3>${esc(p.name)}</h3>
         <div class="price">${money(p.price)}</div>
-        ${p.size ? `<p class="desc">সাইজ: ${escapeHtml(p.size)}</p>` : ""}
-        ${p.description ? `<p class="desc">${escapeHtml(p.description)}</p>` : ""}
+        ${p.size ? `<p class="desc">সাইজ: ${esc(p.size)}</p>` : ""}
+        ${p.description ? `<p class="desc">${esc(p.description)}</p>` : ""}
         <div class="actions">
-          <button type="button" class="order-btn" data-id="${escapeHtml(p.id)}">WhatsApp-এ অর্ডার</button>
-          ${currentUser
-            ? `<button type="button" class="secondary edit-btn" data-id="${escapeHtml(p.id)}">পরিবর্তন</button>
-               <button type="button" class="danger del-btn" data-id="${escapeHtml(p.id)}">মুছুন</button>`
+          <button type="button" class="order-btn" data-id="${esc(p.id)}">WhatsApp-এ অর্ডার</button>
+          ${canEdit
+            ? `<button type="button" class="secondary edit-btn" data-id="${esc(p.id)}">পরিবর্তন</button>
+               <button type="button" class="danger del-btn" data-id="${esc(p.id)}">মুছুন</button>`
             : ""}
         </div>
       </div>
     </article>
   `).join("");
 
-  host.querySelectorAll(".order-btn").forEach(btn => {
-    btn.onclick = () => {
-      const p = productsCache.find(x => String(x.id) === btn.dataset.id);
+  host.querySelectorAll(".order-btn").forEach(b => {
+    b.onclick = () => {
+      const p = productsCache.find(x => String(x.id) === b.dataset.id);
       if (p) window.open(waLink(p), "_blank", "noopener,noreferrer");
     };
   });
 
-  host.querySelectorAll(".edit-btn").forEach(btn => {
-    btn.onclick = () => startEdit(btn.dataset.id);
+  host.querySelectorAll(".edit-btn").forEach(b => {
+    b.onclick = () => {
+      const p = productsCache.find(x => String(x.id) === b.dataset.id);
+      if (!p) return;
+      $("adminPanel").classList.remove("hidden");
+      showEditor(true);
+      $("productId").value = p.id;
+      $("name").value = p.name || "";
+      $("price").value = p.price ?? "";
+      $("size").value = p.size || "";
+      $("description").value = p.description || "";
+      $("adminPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+    };
   });
 
-  host.querySelectorAll(".del-btn").forEach(btn => {
-    btn.onclick = () => removeProduct(btn.dataset.id);
+  host.querySelectorAll(".del-btn").forEach(b => {
+    b.onclick = async () => {
+      if (!confirm("এই পণ্যটি মুছে ফেলবেন?")) return;
+      if (localMode || !db) {
+        const next = readLocalProducts().filter(x => String(x.id) !== b.dataset.id);
+        saveLocalProducts(next);
+        productsCache = next;
+        renderProducts();
+        say("পণ্য মুছে ফেলা হয়েছে।");
+        return;
+      }
+      const { error } = await db.from("products").delete().eq("id", b.dataset.id);
+      say(error ? "মুছা যায়নি: " + error.message : "পণ্য মুছে ফেলা হয়েছে।");
+      await loadProducts();
+    };
   });
 }
 
-function startEdit(id) {
-  const p = productsCache.find(x => String(x.id) === String(id));
-  if (!p) return;
-  $("adminPanel").classList.remove("hidden");
-  $("productId").value = p.id;
-  $("name").value = p.name || "";
-  $("price").value = p.price ?? "";
-  $("size").value = p.size || "";
-  $("description").value = p.description || "";
-  $("photo").value = "";
-  $("photoHint").textContent = "আগের ছবি থাকবে; নতুন ছবি দিলে সেটি বদলে যাবে।";
-  $("adminPanel").scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-async function removeProduct(id) {
-  if (!confirm("এই পণ্যটি মুছে ফেলবেন?")) return;
-  const { error } = await db.from("products").delete().eq("id", id);
-  say(error ? "মুছা যায়নি: " + error.message : "পণ্য মুছে ফেলা হয়েছে।");
-  await loadProducts();
-}
-
-$("adminToggle").onclick = () => {
-  $("adminPanel").classList.toggle("hidden");
-  if (!$("adminPanel").classList.contains("hidden")) {
-    $("adminPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+async function loadProducts() {
+  if (!db) {
+    localMode = true;
+    productsCache = readLocalProducts();
+    $("status").textContent = `${productsCache.length}টি পণ্য (লোকাল মোড)`;
+    renderProducts();
+    return;
   }
-};
 
-$("loginBtn").onclick = async () => {
-  say("লগইন হচ্ছে…");
-  const { data, error } = await db.auth.signInWithPassword({
-    email: $("email").value.trim(),
-    password: $("password").value
+  $("status").textContent = "পণ্য লোড হচ্ছে…";
+  try {
+    const { data, error } = await db.from("products").select("*").order("created_at", { ascending: false });
+    if (error) {
+      localMode = true;
+      productsCache = readLocalProducts();
+      $("status").textContent = `${productsCache.length}টি পণ্য (Supabase টেবিল/অনুমতি বাকি, লোকাল মোড চালু)`;
+      renderProducts();
+      return;
+    }
+    productsCache = data || [];
+    $("status").textContent = `${productsCache.length}টি পণ্য`;
+    renderProducts();
+  } catch {
+    localMode = true;
+    productsCache = readLocalProducts();
+    $("status").textContent = `${productsCache.length}টি পণ্য (লোকাল মোড)`;
+    renderProducts();
+  }
+}
+
+function fileToDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = reject;
+    r.readAsDataURL(file);
   });
+}
+
+$("localAdminBtn").addEventListener("click", () => {
+  localMode = true;
+  showEditor(true);
+  say("লোকাল অ্যাডমিন চালু হয়েছে। এখানে পণ্য যোগ করলে এই ব্রাউজারে সেভ থাকবে।");
+  renderProducts();
+});
+
+$("loginBtn").addEventListener("click", async () => {
+  if (!db) {
+    say("Supabase সংযোগ নেই। 'এই ফোনেই অ্যাডমিন খুলুন' চাপুন।");
+    return;
+  }
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  if (!email || !password) {
+    say("ইমেইল এবং পাসওয়ার্ড লিখুন।");
+    return;
+  }
+  say("লগইন হচ্ছে…");
+  const { data, error } = await db.auth.signInWithPassword({ email, password });
   if (error) {
     say("লগইন হয়নি: " + error.message);
     return;
   }
   currentUser = data.user;
+  localMode = false;
+  showEditor(true);
   say("অ্যাডমিন হিসেবে প্রবেশ করেছেন।");
-};
+  await loadProducts();
+});
 
-$("logoutBtn").onclick = async () => {
-  await db.auth.signOut();
+$("logoutBtn").addEventListener("click", async () => {
+  if (db && currentUser) await db.auth.signOut();
   currentUser = null;
+  localMode = false;
+  showEditor(false);
   say("লগআউট হয়েছে।");
-};
+  renderProducts();
+});
 
-$("resetBtn").onclick = () => {
+$("resetBtn").addEventListener("click", () => {
   $("productForm").reset();
   $("productId").value = "";
-  $("photoHint").textContent = "নতুন ছবি নির্বাচন করুন।";
-};
+  say("");
+});
 
-$("productForm").onsubmit = async e => {
+$("productForm").addEventListener("submit", async e => {
   e.preventDefault();
-  if (!currentUser) {
-    say("আগে অ্যাডমিন হিসেবে লগইন করুন।");
+  if (!currentUser && !localMode) {
+    say("আগে লগইন করুন।");
     return;
   }
+
+  const editId = $("productId").value;
+  const old = productsCache.find(p => String(p.id) === editId);
+  const file = $("photo").files[0];
+  let imageUrl = old?.image_url || null;
+
   say("সংরক্ষণ হচ্ছে…");
 
-  let imageUrl = null;
-  const file = $("photo").files[0];
-  const old = productsCache.find(p => String(p.id) === $("productId").value);
+  if (localMode || !db || !currentUser) {
+    if (file) imageUrl = await fileToDataUrl(file);
+    const list = readLocalProducts();
+    const item = {
+      id: editId || String(Date.now()),
+      name: $("name").value.trim(),
+      price: Number($("price").value),
+      size: $("size").value.trim() || null,
+      description: $("description").value.trim() || null,
+      image_url: imageUrl,
+      created_at: old?.created_at || new Date().toISOString()
+    };
+    const next = editId ? list.map(x => String(x.id) === editId ? item : x) : [item, ...list];
+    saveLocalProducts(next);
+    productsCache = next;
+    $("productForm").reset();
+    $("productId").value = "";
+    say("পণ্য সংরক্ষণ হয়েছে।");
+    renderProducts();
+    return;
+  }
 
   if (file) {
     const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
     const path = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
-    const { error: upErr } = await db.storage.from(BUCKET).upload(path, file, {
-      upsert: false,
-      contentType: file.type || "image/jpeg"
-    });
+    const { error: upErr } = await db.storage.from(BUCKET).upload(path, file, { upsert: false });
     if (upErr) {
-      say("ছবি আপলোড হয়নি: " + upErr
+      say("ছবি আপলোড হয়নি: " + upErr.message);
+      return;
+    }
+    imageUrl = db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+  }
+
+  const payload = {
+    name: $("name").value.trim(),
+    price: Number($("price").value),
+    size: $("size").value.trim() || null,
+    description: $("description").value.trim() || null,
+    image_url: imageUrl
+  };
+
+  const res = editId
+    ? await db.from("products").update(payload).eq("id", editId)
+    : await db.from("products").insert(payload);
+
+  if (res.error) {
+    say("পণ্য সংরক্ষণ হয়নি: " + res.error.message);
+    return;
+  }
+
+  $("productForm").reset();
+  $("productId").value = "";
+  say("পণ্য সংরক্ষণ হয়েছে।");
+  await loadProducts();
+});
+
+if (window.supabase && typeof window.supabase.createClient === "function") {
+  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  db.auth.onAuthStateChange((_e, session) => {
+    currentUser = session?.user || null;
+    if (currentUser) {
+      localMode = false;
+      showEditor(true);
+    }
+    renderProducts();
+  });
+}
+
+loadProducts();
+</script>
+</body>
+</html>
