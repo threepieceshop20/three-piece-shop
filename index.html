@@ -26,7 +26,7 @@ button.danger{background:#a32929}
 .desc{color:var(--muted);font-size:14px;white-space:pre-wrap;margin:4px 0}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:12px}
 .actions button{flex:1;min-width:105px}
-.empty,.notice{padding:20px;text-align:center;background:var(--soft);border-radius:12px;color:var(--muted);grid-column:1/-1}
+.empty{padding:20px;text-align:center;background:var(--soft);border-radius:12px;color:var(--muted);grid-column:1/-1}
 .panel{margin:20px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:#fff}
 label{display:block;font-size:14px;margin:12px 0 5px}
 input,textarea{width:100%;padding:11px;border:1px solid #d8cbd0;border-radius:9px;font:inherit}
@@ -51,7 +51,7 @@ footer{text-align:center;padding:28px 12px;color:var(--muted);font-size:13px;bor
       <strong>নতুন কালেকশন</strong>
       <div class="small" id="status">পণ্য লোড হচ্ছে…</div>
     </div>
-    <button class="secondary" id="adminToggle" type="button">অ্যাডমিন</button>
+    <button class="secondary" id="adminToggle" type="button">অ্যাডমিন লগইন</button>
   </div>
 
   <section id="products" class="grid"></section>
@@ -60,14 +60,13 @@ footer{text-align:center;padding:28px 12px;color:var(--muted);font-size:13px;bor
     <h2 style="margin-top:0">অ্যাডমিন প্যানেল</h2>
 
     <div id="loginBox">
-      <p class="small">Supabase অ্যাকাউন্ট দিয়ে লগইন করুন, অথবা দ্রুত পরীক্ষা করতে নিচের "এই ফোনেই অ্যাডমিন খুলুন" চাপুন।</p>
+      <p class="small">শুধুমাত্র অনুমোদিত অ্যাডমিন ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন।</p>
       <label for="email">ইমেইল</label>
-      <input id="email" type="email" placeholder="আপনার অ্যাডমিন ইমেইল">
+      <input id="email" type="email" autocomplete="username" placeholder="আপনার অ্যাডমিন ইমেইল">
       <label for="password">পাসওয়ার্ড</label>
-      <input id="password" type="password" placeholder="পাসওয়ার্ড">
+      <input id="password" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড">
       <div class="actions">
         <button id="loginBtn" type="button">লগইন</button>
-        <button id="localAdminBtn" class="secondary" type="button">এই ফোনেই অ্যাডমিন খুলুন</button>
       </div>
     </div>
 
@@ -113,7 +112,6 @@ const SUPABASE_URL = "https://dipxsgaxinlkourcmfxe.supabase.co";
 const SUPABASE_KEY = "sb_publishable_dgp2xVm-3kHxm5AJplUdLA_fkTyadSH";
 const WHATSAPP_NUMBER = "8801864246326";
 const BUCKET = "product-images";
-const LOCAL_KEY = "threepiece_local_products_v1";
 
 const $ = id => document.getElementById(id);
 const money = n => new Intl.NumberFormat("bn-BD").format(Number(n) || 0) + " টাকা";
@@ -122,9 +120,8 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
 }[c]));
 
 let currentUser = null;
-let localMode = false;
 let productsCache = [];
-let db = null;
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 function say(text) {
   const el = $("adminMessage");
@@ -140,19 +137,10 @@ function showEditor(loggedIn) {
 $("adminToggle").addEventListener("click", () => {
   $("adminPanel").classList.toggle("hidden");
   if (!$("adminPanel").classList.contains("hidden")) {
-    showEditor(Boolean(currentUser || localMode));
+    showEditor(Boolean(currentUser));
     $("adminPanel").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 });
-
-function readLocalProducts() {
-  try { return JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]"); }
-  catch { return []; }
-}
-
-function saveLocalProducts(list) {
-  localStorage.setItem(LOCAL_KEY, JSON.stringify(list));
-}
 
 function waLink(p) {
   const lines = [
@@ -166,10 +154,10 @@ function waLink(p) {
 
 function renderProducts() {
   const host = $("products");
-  const canEdit = Boolean(currentUser || localMode);
+  const canEdit = Boolean(currentUser);
 
   if (!productsCache.length) {
-    host.innerHTML = '<div class="empty">এখনো কোনো পণ্য যোগ করা হয়নি। অ্যাডমিন প্যানেল থেকে পণ্য যোগ করুন।</div>';
+    host.innerHTML = '<div class="empty">এখনো কোনো পণ্য যোগ করা হয়নি।</div>';
     return;
   }
 
@@ -204,7 +192,7 @@ function renderProducts() {
   host.querySelectorAll(".edit-btn").forEach(b => {
     b.onclick = () => {
       const p = productsCache.find(x => String(x.id) === b.dataset.id);
-      if (!p) return;
+      if (!p || !currentUser) return;
       $("adminPanel").classList.remove("hidden");
       showEditor(true);
       $("productId").value = p.id;
@@ -218,15 +206,8 @@ function renderProducts() {
 
   host.querySelectorAll(".del-btn").forEach(b => {
     b.onclick = async () => {
+      if (!currentUser) return;
       if (!confirm("এই পণ্যটি মুছে ফেলবেন?")) return;
-      if (localMode || !db) {
-        const next = readLocalProducts().filter(x => String(x.id) !== b.dataset.id);
-        saveLocalProducts(next);
-        productsCache = next;
-        renderProducts();
-        say("পণ্য মুছে ফেলা হয়েছে।");
-        return;
-      }
       const { error } = await db.from("products").delete().eq("id", b.dataset.id);
       say(error ? "মুছা যায়নি: " + error.message : "পণ্য মুছে ফেলা হয়েছে।");
       await loadProducts();
@@ -235,56 +216,20 @@ function renderProducts() {
 }
 
 async function loadProducts() {
-  if (!db) {
-    localMode = true;
-    productsCache = readLocalProducts();
-    $("status").textContent = `${productsCache.length}টি পণ্য (লোকাল মোড)`;
+  $("status").textContent = "পণ্য লোড হচ্ছে…";
+  const { data, error } = await db.from("products").select("*").order("created_at", { ascending: false });
+  if (error) {
+    productsCache = [];
+    $("status").textContent = "Supabase সংযোগ/টেবিল সমস্যা: " + error.message;
     renderProducts();
     return;
   }
-
-  $("status").textContent = "পণ্য লোড হচ্ছে…";
-  try {
-    const { data, error } = await db.from("products").select("*").order("created_at", { ascending: false });
-    if (error) {
-      localMode = true;
-      productsCache = readLocalProducts();
-      $("status").textContent = `${productsCache.length}টি পণ্য (Supabase টেবিল/অনুমতি বাকি, লোকাল মোড চালু)`;
-      renderProducts();
-      return;
-    }
-    productsCache = data || [];
-    $("status").textContent = `${productsCache.length}টি পণ্য`;
-    renderProducts();
-  } catch {
-    localMode = true;
-    productsCache = readLocalProducts();
-    $("status").textContent = `${productsCache.length}টি পণ্য (লোকাল মোড)`;
-    renderProducts();
-  }
-}
-
-function fileToDataUrl(file) {
-  return new Promise((resolve, reject) => {
-    const r = new FileReader();
-    r.onload = () => resolve(r.result);
-    r.onerror = reject;
-    r.readAsDataURL(file);
-  });
-}
-
-$("localAdminBtn").addEventListener("click", () => {
-  localMode = true;
-  showEditor(true);
-  say("লোকাল অ্যাডমিন চালু হয়েছে। এখানে পণ্য যোগ করলে এই ব্রাউজারে সেভ থাকবে।");
+  productsCache = data || [];
+  $("status").textContent = `${productsCache.length}টি পণ্য`;
   renderProducts();
-});
+}
 
 $("loginBtn").addEventListener("click", async () => {
-  if (!db) {
-    say("Supabase সংযোগ নেই। 'এই ফোনেই অ্যাডমিন খুলুন' চাপুন।");
-    return;
-  }
   const email = $("email").value.trim();
   const password = $("password").value;
   if (!email || !password) {
@@ -298,16 +243,14 @@ $("loginBtn").addEventListener("click", async () => {
     return;
   }
   currentUser = data.user;
-  localMode = false;
   showEditor(true);
   say("অ্যাডমিন হিসেবে প্রবেশ করেছেন।");
   await loadProducts();
 });
 
 $("logoutBtn").addEventListener("click", async () => {
-  if (db && currentUser) await db.auth.signOut();
+  await db.auth.signOut();
   currentUser = null;
-  localMode = false;
   showEditor(false);
   say("লগআউট হয়েছে।");
   renderProducts();
@@ -321,8 +264,8 @@ $("resetBtn").addEventListener("click", () => {
 
 $("productForm").addEventListener("submit", async e => {
   e.preventDefault();
-  if (!currentUser && !localMode) {
-    say("আগে লগইন করুন।");
+  if (!currentUser) {
+    say("আগে অ্যাডমিন হিসেবে লগইন করুন।");
     return;
   }
 
@@ -332,28 +275,6 @@ $("productForm").addEventListener("submit", async e => {
   let imageUrl = old?.image_url || null;
 
   say("সংরক্ষণ হচ্ছে…");
-
-  if (localMode || !db || !currentUser) {
-    if (file) imageUrl = await fileToDataUrl(file);
-    const list = readLocalProducts();
-    const item = {
-      id: editId || String(Date.now()),
-      name: $("name").value.trim(),
-      price: Number($("price").value),
-      size: $("size").value.trim() || null,
-      description: $("description").value.trim() || null,
-      image_url: imageUrl,
-      created_at: old?.created_at || new Date().toISOString()
-    };
-    const next = editId ? list.map(x => String(x.id) === editId ? item : x) : [item, ...list];
-    saveLocalProducts(next);
-    productsCache = next;
-    $("productForm").reset();
-    $("productId").value = "";
-    say("পণ্য সংরক্ষণ হয়েছে।");
-    renderProducts();
-    return;
-  }
 
   if (file) {
     const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
@@ -389,17 +310,11 @@ $("productForm").addEventListener("submit", async e => {
   await loadProducts();
 });
 
-if (window.supabase && typeof window.supabase.createClient === "function") {
-  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  db.auth.onAuthStateChange((_e, session) => {
-    currentUser = session?.user || null;
-    if (currentUser) {
-      localMode = false;
-      showEditor(true);
-    }
-    renderProducts();
-  });
-}
+db.auth.onAuthStateChange((_e, session) => {
+  currentUser = session?.user || null;
+  showEditor(Boolean(currentUser));
+  renderProducts();
+});
 
 loadProducts();
 </script>
